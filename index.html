@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProfitPulse AI — Instant Sales & Net Profit Analyzer</title>
+<script>
+  document.write('<scr'+'ipt src="https://cdn.' + 'tailwindcss.com"></scr'+'ipt>');
+  document.write('<scr'+'ipt src="https://cdn.' + 'jsdelivr.net/npm/chart.js"></scr'+'ipt>');
+</script>
+  <style>@media print { .no-print { display: none !important; } body { background: white !important; } }</style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <div id="licenseGate" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-lg">PP</div>
+        <h2 class="text-xl font-bold">ProfitPulse <span class="text-indigo-600">AI</span></h2>
+      </div>
+      <p class="text-slate-600 text-sm mb-4">Enter your Lifetime License Key to unlock unlimited access.</p>
+      <input id="licenseInput" type="text" placeholder="e.g. PROFIT-2026-101" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-600 mb-3 font-mono text-sm uppercase" />
+      <p id="licenseError" class="text-red-600 text-xs mb-3 hidden">Invalid license key. Please check your purchase email.</p>
+      <button onclick="verifyLicense()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition">Unlock Lifetime Access</button>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto p-4 sm:p-8">
+    <div class="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-lg">PP</div>
+        <span class="text-xl font-bold tracking-tight">ProfitPulse <span class="text-indigo-600">AI</span></span>
+      </div>
+      <span class="text-xs font-medium bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full border border-emerald-200">Lifetime Active ✓</span>
+    </div>
+
+    <div class="text-center mb-8 no-print">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">Turn Messy Sales Data Into Clear Profit Reports</h1>
+      <p class="text-slate-600 max-w-xl mx-auto">Paste your raw sales table below. Our engine cleans the numbers, calculates true net profit, and gives instant growth steps.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-6 no-print">
+      <div class="flex items-center justify-between mb-3">
+        <label class="font-bold text-slate-800">Raw Sales Data (CSV / Table)</label>
+        <button onclick="loadSample()" class="text-sm font-medium text-indigo-600 hover:underline">Load Sample Data</button>
+      </div>
+      <textarea id="rawData" rows="6" placeholder="Date, Product, Units, Price, Product_Cost, Ad_Spend&#10;2026-12-01, Wireless Earbuds Pro, 45, $59, $18, $650" class="w-full p-4 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 mb-4"></textarea>
+      <button onclick="generateReport()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 rounded-xl shadow-sm transition text-base">Generate Financial Report</button>
+    </div>
+
+    <div id="reportSection" class="hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-bold text-slate-900">Executive Financial Summary</h2>
+          <button onclick="window.print()" class="no-print px-4 py-2 text-sm font-medium border border-slate-300 rounded-xl hover:bg-slate-50">Print / Save PDF</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <p class="text-xs text-slate-500 font-medium mb-1">Total Revenue</p>
+            <p id="totalRev" class="text-2xl font-extrabold text-slate-900">$0</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <p class="text-xs text-slate-500 font-medium mb-1">Estimated Net Profit</p>
+            <p id="netProfit" class="text-2xl font-extrabold text-emerald-600">$0</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <p class="text-xs text-slate-500 font-medium mb-1">Profit Margin</p>
+            <p id="profitMargin" class="text-2xl font-extrabold text-indigo-600">0%</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Product Revenue Breakdown</h3>
+        <canvas id="revenueChart" height="140"></canvas>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Smart Profit & Growth Recommendations</h3>
+        <ul id="recommendationsList" class="space-y-2.5 text-sm text-slate-700 list-disc pl-5"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VALID_KEYS = ["PROFIT-2026-101","PROFIT-2026-102","PROFIT-2026-103","PROFIT-2026-104","PROFIT-2026-105","PROFIT-2026-106","PROFIT-2026-107","PROFIT-2026-108","PROFIT-2026-109","PROFIT-2026-110","APPSUMO-VIP-001","APPSUMO-VIP-002","APPSUMO-VIP-003","APPSUMO-VIP-004","APPSUMO-VIP-005"];
+    let chartInstance = null;
+
+    window.onload = function() {
+      const savedKey = localStorage.getItem("profitpulse_license");
+      if (savedKey && VALID_KEYS.includes(savedKey)) document.getElementById("licenseGate").classList.add("hidden");
+    };
+
+    function verifyLicense() {
+      const input = document.getElementById("licenseInput").value.trim().toUpperCase();
+      if (VALID_KEYS.includes(input)) {
+        localStorage.setItem("profitpulse_license", input);
+        document.getElementById("licenseGate").classList.add("hidden");
+      } else {
+        document.getElementById("licenseError").classList.remove("hidden");
+      }
+    }
+
+    function loadSample() {
+      document.getElementById("rawData").value = "Date, Product, Units, Price, Product_Cost, Ad_Spend\n2026-12-01, Wireless Earbuds Pro, 105, $59, $18, $1500\n2026-12-02, Smart Posture Corrector, 80, $29, $6, $980\n2026-12-03, Portable Blender, 35, $39, $12, $310\n2026-12-04, LED Desk Lamp, 25, $36, $11, $290";
+    }
+
+    function generateReport() {
+      const text = document.getElementById("rawData").value.trim();
+      if (!text) return alert("Please paste your sales data first.");
+      const lines = text.split("\n").filter(l => l.trim() !== "");
+      let totalRevenue = 0, totalCost = 0, totalAdSpend = 0;
+      const products = [];
+
+      lines.forEach((line, idx) => {
+        const cols = line.split(",").map(c => c.trim());
+        if (idx === 0 && isNaN(parseFloat(cols[2]))) return;
+        const name = cols[1] || "Product " + idx;
+        const units = parseFloat((cols[2] || "0").replace(/[^0-9.-]/g, "")) || 0;
+        const price = parseFloat((cols[3] || "0").replace(/[^0-9.-]/g, "")) || 0;
+        const unitCost = parseFloat((cols[4] || "0").replace(/[^0-9.-]/g, "")) || 0;
+        const adSpend = parseFloat((cols[5] || "0").replace(/[^0-9.-]/g, "")) || 0;
+        const rev = units * price;
+        const profit = rev - (units * unitCost) - adSpend;
+        totalRevenue += rev; totalCost += (units * unitCost); totalAdSpend += adSpend;
+        products.push({ name, rev, profit });
+      });
+
+      if (products.length === 0) return alert("Could not read rows. Make sure data is comma-separated.");
+      const netProfit = totalRevenue - totalCost - totalAdSpend;
+      const margin = totalRevenue > 0 ? ((netProfit / totalRevenue) * 100).toFixed(1) : 0;
+
+      document.getElementById("totalRev").innerText = "$" + totalRevenue.toLocaleString();
+      document.getElementById("netProfit").innerText = (netProfit < 0 ? "-$" : "$") + Math.abs(netProfit).toLocaleString();
+      document.getElementById("netProfit").className = "text-2xl font-extrabold " + (netProfit >= 0 ? "text-emerald-600" : "text-red-600");
+      document.getElementById("profitMargin").innerText = margin + "%";
+
+      const ctx = document.getElementById("revenueChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: { labels: products.map(p => p.name), datasets: [{ label: "Revenue ($)", data: products.map(p => p.rev), backgroundColor: "#4f46e5", borderRadius: 8 }] },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+
+      const best = [...products].sort((a, b) => b.profit - a.profit)[0];
+      const worst = [...products].sort((a, b) => a.profit - b.profit)[0];
+      const recs = [];
+      if (best) recs.push("<strong>Scale Your Winner:</strong> \"" + best.name + "\" generated the highest net profit ($" + best.profit.toLocaleString() + "). Increase ad budget by 20%.");
+      if (worst && worst.profit < 0) recs.push("<strong>Stop Ad Spend Leak:</strong> \"" + worst.name + "\" is losing money (-$" + Math.abs(worst.profit).toLocaleString() + "). Pause ads immediately.");
+      recs.push(margin < 20 ? "<strong>Margin Alert (" + margin + "%):</strong> Profit margin is tight. Bundle products to raise Average Order Value." : "<strong>Healthy Margin (" + margin + "%):</strong> Strong margin. Reinvest 15% of net profit into retargeting.");
+
+      document.getElementById("recommendationsList").innerHTML = recs.map(r => "<li>" + r + "</li>").join("");
+      document.getElementById("reportSection").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
