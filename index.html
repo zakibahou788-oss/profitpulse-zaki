@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProfitPulse AI — Instant Sales & Net Profit Analyzer</title>
+<title>ProfitPulse AI Pro — Enterprise Sales & Profit Intelligence</title>
 <style>
   :root {
     --primary: #4f46e5;
     --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
     --bg: #f8fafc;
     --card: #ffffff;
     --text: #0f172a;
@@ -17,27 +18,32 @@
     --success-bg: #dcfce7;
     --danger: #dc2626;
     --danger-bg: #fee2e2;
+    --gold: #b45309;
+    --gold-bg: #fef3c7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
-  .container { max-width: 680px; margin: 0 auto; }
+  .container { max-width: 720px; margin: 0 auto; }
 
   /* Header */
-  .header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
-  .logo { background: var(--primary); color: #fff; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+  .logo { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; box-shadow: 0 2px 6px rgba(79,70,229,0.3); }
+  .header-right { display: flex; align-items: center; gap: 8px; }
+  .currency-select { padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border); background: #f8fafc; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; outline: none; }
   .badge { background: var(--success-bg); color: var(--success); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; border: 1px solid #bbf7d0; cursor: pointer; }
-  .badge.locked { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .badge.locked { background: var(--gold-bg); color: var(--gold); border-color: #fde68a; }
 
   /* Hero */
   .hero { text-align: center; margin-bottom: 24px; }
+  .pro-pill { display: inline-block; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
   .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; letter-spacing: -0.5px; }
-  .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto; }
+  .hero p { color: var(--muted); font-size: 15px; max-width: 540px; margin: 0 auto; }
 
   /* Cards */
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
   .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-  .card-title { font-weight: 700; font-size: 15px; }
+  .card-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
   .actions-row { display: flex; gap: 10px; align-items: center; }
   .link-btn { background: none; border: none; color: var(--primary); font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; }
   .link-btn:hover { text-decoration: underline; }
@@ -45,20 +51,26 @@
   textarea { width: 100%; height: 145px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-family: monospace; font-size: 13px; resize: vertical; background: #fcfcfd; color: var(--text); }
   textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
 
-  /* Extra Cost Inputs */
-  .extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  /* Inputs Grid */
+  .extras-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .extras-grid { grid-template-columns: 1fr; } }
   .input-group label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
   .input-group input { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; }
+  .input-group input:focus { outline: none; border-color: var(--primary); }
 
-  .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 14px; transition: 0.2s; }
-  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; transition: 0.2s; box-shadow: 0 4px 12px rgba(79,70,229,0.2); }
+  .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
   /* Activation Box */
-  .lock-box { text-align: center; padding: 24px 16px; }
+  .lock-box { text-align: center; padding: 28px 16px; }
   .lock-box input { width: 100%; max-width: 300px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; text-align: center; text-transform: uppercase; margin: 12px 0; font-weight: 700; letter-spacing: 1px; }
 
   /* Results Section */
   #results { display: none; }
+  .white-label-banner { display: none; background: #0f172a; color: #fff; padding: 16px 20px; border-radius: 14px; margin-bottom: 16px; justify-content: space-between; align-items: center; }
+  .wl-title { font-size: 18px; font-weight: 800; }
+  .wl-sub { font-size: 12px; color: #94a3b8; }
+
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
   .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
   .kpi-label { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
@@ -67,22 +79,31 @@
   .val-blue { color: var(--primary); }
   .val-red { color: var(--danger); }
 
+  /* What-If Simulator */
+  .sim-card { background: linear-gradient(to bottom right, #ffffff, #f5f7ff); border: 1px solid #c7d2fe; }
+  .sim-row { margin-top: 14px; }
+  .sim-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .sim-slider { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  .sim-result-box { background: #fff; border: 1px solid #e0e7ff; border-radius: 12px; padding: 14px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .sim-diff { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+
   /* Bar Chart */
   .chart-wrap { margin-top: 14px; }
-  .bar-row { margin-bottom: 12px; }
-  .bar-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .bar-row { margin-bottom: 14px; }
+  .bar-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
   .bar-track { background: #f1f5f9; height: 12px; border-radius: 8px; overflow: hidden; }
   .bar-fill { background: var(--primary); height: 100%; border-radius: 8px; transition: width 0.5s ease; }
 
   /* Recommendations */
   .rec-list { list-style: none; margin-top: 10px; }
   .rec-list li { position: relative; padding-left: 18px; margin-bottom: 12px; font-size: 14px; color: #1e293b; }
-  .rec-list li::before { content: "•"; position: absolute; left: 0; color: var(--text); font-weight: 900; font-size: 18px; line-height: 1.2; }
+  .rec-list li::before { content: "•"; position: absolute; left: 0; color: var(--primary); font-weight: 900; font-size: 18px; line-height: 1.2; }
 
-  /* Export & History */
-  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .btn-outline { flex: 1; min-width: 130px; background: #fff; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; }
-  .btn-outline:hover { background: #f1f5f9; }
+  /* Toolbar & History */
+  .toolbar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  @media (max-width: 520px) { .toolbar { grid-template-columns: 1fr; } }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); padding: 11px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.15s; }
+  .btn-outline:hover { background: #f1f5f9; border-color: #cbd5e1; }
   .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer; }
   .history-item:last-child { border-bottom: none; }
   .history-item:hover { background: #f8fafc; }
@@ -90,7 +111,8 @@
   @media print {
     .no-print { display: none !important; }
     body { background: #fff; padding: 0; }
-    .card, .kpi-card { box-shadow: none; border: 1px solid #ccc; }
+    .card, .kpi-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    .white-label-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
@@ -98,18 +120,28 @@
 
 <div class="container">
   <!-- Header -->
-  <div class="header">
+  <div class="header no-print">
     <div class="brand">
       <div class="logo">PP</div>
       <span>ProfitPulse AI</span>
     </div>
-    <div id="statusBadge" class="badge locked" onclick="toggleLockView()">Activate License 🔒</div>
+    <div class="header-right">
+      <select id="currencySelect" class="currency-select" onchange="changeCurrency()">
+        <option value="$">$ USD</option>
+        <option value="€">€ EUR</option>
+        <option value="£">£ GBP</option>
+        <option value="AED ">AED</option>
+        <option value="SAR ">SAR</option>
+        <option value="DZD ">DZD</option>
+      </select>
+      <div id="statusBadge" class="badge locked" onclick="toggleLockView()">Activate License 🔒</div>
+    </div>
   </div>
 
   <!-- Activation Gate -->
   <div id="activationCard" class="card lock-box no-print">
-    <h3>Unlock Lifetime Access</h3>
-    <p style="color:var(--muted); font-size:14px; margin-top:4px;">Enter your activation key (e.g., PROFIT-2026-XXX) to unlock unlimited reports.</p>
+    <h3>Unlock Lifetime Enterprise Access</h3>
+    <p style="color:var(--muted); font-size:14px; margin-top:4px;">Enter your activation key (e.g., PROFIT-2026-XXX) to unlock unlimited reports, What-If Simulator & White-Label PDF export.</p>
     <input type="text" id="licenseInput" placeholder="PROFIT-2026-XXX">
     <br>
     <button class="btn-primary" style="max-width:300px;" onclick="activateLicense()">Activate Now</button>
@@ -119,8 +151,9 @@
   <!-- Main App -->
   <div id="appContent" style="display:none;">
     <div class="hero no-print">
-      <h1>Turn Messy Sales Data Into Clear Profit Reports</h1>
-      <p>Paste your raw sales table or upload a CSV file below. Our engine cleans the numbers, calculates true net profit, and gives instant growth steps.</p>
+      <div class="pro-pill">PRO EDITION • AGENCY & E-COMMERCE READY</div>
+      <h1>Turn Messy Sales Data Into Clear Profit Intelligence</h1>
+      <p>Paste your raw sales table or upload a CSV file. Clean numbers, calculate true net profit, simulate growth scenarios, and export branded reports.</p>
     </div>
 
     <!-- Input Card -->
@@ -139,7 +172,11 @@
 
       <div class="extras-grid">
         <div class="input-group">
-          <label>Shipping Cost / Unit ($)</label>
+          <label>Store / Brand Name (For PDF)</label>
+          <input type="text" id="brandName" placeholder="e.g., Apex Store">
+        </div>
+        <div class="input-group">
+          <label>Shipping Cost / Unit</label>
           <input type="number" id="shippingCost" value="0" min="0" step="0.5">
         </div>
         <div class="input-group">
@@ -153,9 +190,19 @@
 
     <!-- Results Section -->
     <div id="results">
+      <!-- White-Label Brand Banner -->
+      <div id="wlBanner" class="white-label-banner">
+        <div>
+          <div id="wlStoreTitle" class="wl-title">Store Financial Report</div>
+          <div id="wlDateSub" class="wl-sub">Generated via ProfitPulse AI</div>
+        </div>
+        <div style="font-size:12px; font-weight:700; background:rgba(255,255,255,0.12); padding:5px 10px; border-radius:8px;">EXECUTIVE SUMMARY</div>
+      </div>
+
       <div class="toolbar no-print">
         <button class="btn-outline" onclick="window.print()">📄 Save / Print PDF</button>
-        <button class="btn-outline" onclick="copySummary()">📋 Copy Report</button>
+        <button class="btn-outline" onclick="exportCleanCSV()">📊 Export Clean CSV</button>
+        <button class="btn-outline" onclick="copySummary()">📋 Copy Summary</button>
       </div>
 
       <div class="kpi-grid">
@@ -177,8 +224,41 @@
         </div>
       </div>
 
+      <!-- Interactive What-If Profit Simulator -->
+      <div class="card sim-card no-print">
+        <div class="card-top">
+          <span class="card-title">🎛️ Interactive "What-If" Profit Simulator</span>
+          <button class="link-btn" onclick="resetSimulator()">Reset</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted);">Adjust sliders to forecast how pricing or ad optimizations impact your bottom line:</p>
+
+        <div class="sim-row">
+          <div class="sim-header">
+            <span>Price Adjustment</span>
+            <span id="priceAdjLabel" style="color:var(--primary);">0%</span>
+          </div>
+          <input type="range" id="priceSlider" class="sim-slider" min="-30" max="50" value="0" oninput="updateSimulator()">
+        </div>
+
+        <div class="sim-row">
+          <div class="sim-header">
+            <span>Ad Spend Adjustment</span>
+            <span id="adAdjLabel" style="color:var(--primary);">0%</span>
+          </div>
+          <input type="range" id="adSlider" class="sim-slider" min="-50" max="50" value="0" oninput="updateSimulator()">
+        </div>
+
+        <div class="sim-result-box">
+          <div>
+            <div style="font-size:12px; color:var(--muted); font-weight:600;">Projected Net Profit</div>
+            <div id="simProfitVal" style="font-size:22px; font-weight:800; color:var(--text);">$0</div>
+          </div>
+          <div id="simDiffBadge" class="sim-diff" style="background:#f1f5f9; color:var(--muted);">No change</div>
+        </div>
+      </div>
+
       <div class="card">
-        <div class="card-title">Product Revenue Breakdown</div>
+        <div class="card-title">Product Revenue & Net Profit Breakdown</div>
         <div id="chartContainer" class="chart-wrap"></div>
       </div>
 
@@ -202,6 +282,27 @@
 <script>
   const STORAGE_KEY = 'pp_lifetime_key';
   const HISTORY_KEY = 'pp_reports_history';
+  const CURRENCY_KEY = 'pp_currency';
+
+  let currentCurrency = localStorage.getItem(CURRENCY_KEY) || '$';
+  let baseMetrics = { rev: 0, net: 0, ads: 0, cogsAndShip: 0, feePct: 0 };
+  let lastParsedProducts = [];
+
+  document.getElementById('currencySelect').value = currentCurrency;
+
+  function fmtMoney(val) {
+    const sign = val < 0 ? '-' : '';
+    return sign + currentCurrency + Math.abs(Math.round(val)).toLocaleString('en-US');
+  }
+
+  function changeCurrency() {
+    currentCurrency = document.getElementById('currencySelect').value;
+    localStorage.setItem(CURRENCY_KEY, currentCurrency);
+    if (document.getElementById('results').style.display === 'block') {
+      generateReport();
+    }
+    renderHistory();
+  }
 
   function isValidKey(code) {
     const match = code.trim().toUpperCase().match(/^PROFIT-2026-(\d+)$/);
@@ -216,7 +317,7 @@
       document.getElementById('activationCard').style.display = 'none';
       document.getElementById('appContent').style.display = 'block';
       const badge = document.getElementById('statusBadge');
-      badge.textContent = 'Lifetime Active ✓';
+      badge.textContent = 'Lifetime Pro ✓';
       badge.classList.remove('locked');
       renderHistory();
     }
@@ -271,13 +372,14 @@
 
     const shipPerUnit = parseFloat(document.getElementById('shippingCost').value) || 0;
     const feePct = (parseFloat(document.getElementById('paymentFee').value) || 0) / 100;
+    const brandName = document.getElementById('brandName').value.trim();
 
-        const lines = raw.split('\n').filter(l => l.trim() !== '');
+    const lines = raw.split('\n').filter(l => l.trim() !== '');
     const products = {};
-    let totalRev = 0, totalProfit = 0, totalAds = 0;
+    let totalRev = 0, totalProfit = 0, totalAds = 0, totalCogsAndShip = 0;
 
     lines.forEach((line, idx) => {
-      const cols = line.includes('	') ? line.split('	') : line.split(',');
+      const cols = line.includes('\t') ? line.split('\t') : line.split(',');
       if (cols.length < 5) return;
       if (idx === 0 && isNaN(parseNumber(cols[2]))) return;
 
@@ -298,30 +400,51 @@
       totalRev += rev;
       totalProfit += net;
       totalAds += ads;
+      totalCogsAndShip += (cogs + shipping);
 
-      if (!products[name]) products[name] = { rev: 0, net: 0, units: 0, ads: 0 };
+      if (!products[name]) products[name] = { rev: 0, net: 0, units: 0, ads: 0, costTotal: 0 };
       products[name].rev += rev;
       products[name].net += net;
       products[name].units += units;
       products[name].ads += ads;
+      products[name].costTotal += (cogs + shipping + fees);
     });
 
     const prodList = Object.entries(products).map(([name, d]) => ({ name, ...d }));
-    if (prodList.length === 0) { alert('Could not read rows. Check format: Date, Product, Units, Price, Cost, Ad_Spend'); return; }
+    if (prodList.length === 0) { alert('Could not read rows. Format: Date, Product, Units, Price, Cost, Ad_Spend'); return; }
 
     prodList.sort((a, b) => b.rev - a.rev);
+    lastParsedProducts = prodList;
+
+    // Store base metrics for simulator
+    baseMetrics = { rev: totalRev, net: totalProfit, ads: totalAds, cogsAndShip: totalCogsAndShip, feePct };
+
+    // White-label banner update
+    const wlBanner = document.getElementById('wlBanner');
+    if (brandName) {
+      wlBanner.style.display = 'flex';
+      document.getElementById('wlStoreTitle').textContent = brandName + ' — Financial Profit Report';
+      document.getElementById('wlDateSub').textContent = 'Date: ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    } else {
+      wlBanner.style.display = 'none';
+    }
 
     const margin = totalRev > 0 ? (totalProfit / totalRev) * 100 : 0;
     const roas = totalAds > 0 ? (totalRev / totalAds) : 0;
 
+    // Update KPIs
     const profitEl = document.getElementById('kpiProfit');
-    profitEl.textContent = (totalProfit < 0 ? '-$' : '$') + Math.abs(Math.round(totalProfit)).toLocaleString('en-US');
+    profitEl.textContent = fmtMoney(totalProfit);
     profitEl.className = 'kpi-value ' + (totalProfit >= 0 ? 'val-green' : 'val-red');
 
     document.getElementById('kpiMargin').textContent = margin.toFixed(1) + '%';
-    document.getElementById('kpiRevenue').textContent = '$' + Math.round(totalRev).toLocaleString('en-US');
+    document.getElementById('kpiRevenue').textContent = fmtMoney(totalRev);
     document.getElementById('kpiRoas').textContent = totalAds > 0 ? roas.toFixed(2) + 'x' : 'N/A';
 
+    // Reset & update simulator
+    resetSimulator();
+
+    // Render Chart
     const maxRev = Math.max(...prodList.map(p => p.rev), 1);
     const chartEl = document.getElementById('chartContainer');
     chartEl.innerHTML = prodList.map(p => {
@@ -329,36 +452,88 @@
       return `
         <div class="bar-row">
           <div class="bar-info">
-            <span>${p.name}</span>
-            <span>$${Math.round(p.rev).toLocaleString('en-US')} (Net: $${Math.round(p.net).toLocaleString('en-US')})</span>
+            <span>${p.name} (${p.units} units)</span>
+            <span>${fmtMoney(p.rev)} (Net: ${fmtMoney(p.net)})</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
         </div>`;
     }).join('');
 
+    // Smart Recommendations
     const byProfit = [...prodList].sort((a, b) => b.net - a.net);
     const winner = byProfit[0];
     const weakest = byProfit[byProfit.length - 1];
     const recs = [];
 
     if (winner && winner.net > 0) {
-      recs.push(`<strong>Scale Your Winner:</strong> "${winner.name}" generated the highest net profit ($${Math.round(winner.net).toLocaleString('en-US')}). Increase ad budget by 20%.`);
+      recs.push(`<strong>Scale Your Winner:</strong> "${winner.name}" generated the highest net profit (${fmtMoney(winner.net)}). Increase ad budget by 20%.`);
     }
     if (margin >= 25) {
-      recs.push(`<strong>Healthy Margin (${margin.toFixed(1)}%):</strong> Strong margin. Reinvest 15% of net profit into retargeting.`);
+      recs.push(`<strong>Healthy Margin (${margin.toFixed(1)}%):</strong> Strong profitability. Reinvest 15% of net profit into retargeting campaigns.`);
     } else if (margin > 0) {
-      recs.push(`<strong>Tight Margin (${margin.toFixed(1)}%):</strong> Test raising product prices by 10% or bundling items to boost average order value.`);
+      recs.push(`<strong>Tight Margin (${margin.toFixed(1)}%):</strong> Use the What-If Simulator above to test a 10% price increase or bundle offer.`);
     } else {
-      recs.push(`<strong>Negative Profit Alert:</strong> Costs exceed revenue. Pause underperforming ads immediately and review product pricing.`);
+      recs.push(`<strong>Negative Profit Alert:</strong> Total costs exceed revenue. Pause underperforming ads immediately and review product pricing.`);
     }
     if (weakest && weakest.net < 0) {
-      recs.push(`<strong>Stop Profit Leak:</strong> "${weakest.name}" lost $${Math.abs(Math.round(weakest.net)).toLocaleString('en-US')}. Cut ad spend or renegotiate supplier cost.`);
+      recs.push(`<strong>Stop Profit Leak:</strong> "${weakest.name}" lost ${fmtMoney(Math.abs(weakest.net))}. Cut ad spend or renegotiate supplier cost.`);
     }
 
     document.getElementById('recList').innerHTML = recs.map(r => `<li>${r}</li>`).join('');
     document.getElementById('results').style.display = 'block';
 
     saveToHistory(raw, totalProfit, margin);
+  }
+
+  function updateSimulator() {
+    const priceAdj = parseInt(document.getElementById('priceSlider').value, 10) || 0;
+    const adAdj = parseInt(document.getElementById('adSlider').value, 10) || 0;
+
+    document.getElementById('priceAdjLabel').textContent = (priceAdj > 0 ? '+' : '') + priceAdj + '%';
+    document.getElementById('adAdjLabel').textContent = (adAdj > 0 ? '+' : '') + adAdj + '%';
+
+    const newRev = baseMetrics.rev * (1 + priceAdj / 100);
+    const newFees = newRev * baseMetrics.feePct;
+    const newAds = baseMetrics.ads * (1 + adAdj / 100);
+    const newNet = newRev - baseMetrics.cogsAndShip - newAds - newFees;
+    const diff = newNet - baseMetrics.net;
+
+    document.getElementById('simProfitVal').textContent = fmtMoney(newNet);
+    const badge = document.getElementById('simDiffBadge');
+
+    if (Math.round(diff) > 0) {
+      badge.textContent = '+' + fmtMoney(diff) + ' Extra Profit';
+      badge.style.background = 'var(--success-bg)';
+      badge.style.color = 'var(--success)';
+    } else if (Math.round(diff) < 0) {
+      badge.textContent = fmtMoney(diff) + ' Less Profit';
+      badge.style.background = 'var(--danger-bg)';
+      badge.style.color = 'var(--danger)';
+    } else {
+      badge.textContent = 'Baseline Profit';
+      badge.style.background = '#f1f5f9';
+      badge.style.color = 'var(--muted)';
+    }
+  }
+
+  function resetSimulator() {
+    document.getElementById('priceSlider').value = 0;
+    document.getElementById('adSlider').value = 0;
+    updateSimulator();
+  }
+
+  function exportCleanCSV() {
+    if (!lastParsedProducts.length) return;
+    let csv = 'Product,Units Sold,Total Revenue,Total Costs,Ad Spend,Net Profit,Margin %\n';
+    lastParsedProducts.forEach(p => {
+      const m = p.rev > 0 ? ((p.net / p.rev) * 100).toFixed(1) : '0.0';
+      csv += `"${p.name}",${p.units},${p.rev.toFixed(2)},${p.costTotal.toFixed(2)},${p.ads.toFixed(2)},${p.net.toFixed(2)},${m}%\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'ProfitPulse-Clean-Report.csv';
+    link.click();
   }
 
   function saveToHistory(raw, profit, margin) {
@@ -378,7 +553,7 @@
     document.getElementById('historyList').innerHTML = hist.map((h, i) => `
       <div class="history-item" onclick="loadHistoryItem(${i})">
         <span><strong>${h.date}</strong></span>
-        <span>Profit: <strong>$${h.profit.toLocaleString('en-US')}</strong> (${h.margin}%)</span>
+        <span>Profit: <strong>${fmtMoney(h.profit)}</strong> (${h.margin}%)</span>
       </div>
     `).join('');
   }
@@ -401,8 +576,8 @@
     const margin = document.getElementById('kpiMargin').textContent;
     const rev = document.getElementById('kpiRevenue').textContent;
     const roas = document.getElementById('kpiRoas').textContent;
-    const text = `ProfitPulse AI Report\n• Net Profit: ${profit}\n• Profit Margin: ${margin}\n• Total Revenue: ${rev}\n• ROAS: ${roas}`;
-    navigator.clipboard.writeText(text).then(() => alert('Report copied to clipboard!'));
+    const text = `ProfitPulse AI Executive Report\n• Net Profit: ${profit}\n• Profit Margin: ${margin}\n• Total Revenue: ${rev}\n• Blended ROAS: ${roas}`;
+    navigator.clipboard.writeText(text).then(() => alert('Executive summary copied to clipboard!'));
   }
 
   checkActivation();
