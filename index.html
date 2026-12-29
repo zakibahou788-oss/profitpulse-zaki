@@ -272,9 +272,7 @@
     const shipPerUnit = parseFloat(document.getElementById('shippingCost').value) || 0;
     const feePct = (parseFloat(document.getElementById('paymentFee').value) || 0) / 100;
 
-    const lines = raw.split(/
-?
-/).filter(l => l.trim() !== '');
+        const lines = raw.split('\n').filter(l => l.trim() !== '');
     const products = {};
     let totalRev = 0, totalProfit = 0, totalAds = 0;
 
