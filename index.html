@@ -86,21 +86,22 @@
     const VALID_KEYS = ["PROFIT-2026-101","PROFIT-2026-102","PROFIT-2026-103","PROFIT-2026-104","PROFIT-2026-105","PROFIT-2026-106","PROFIT-2026-107","PROFIT-2026-108","PROFIT-2026-109","PROFIT-2026-110","APPSUMO-VIP-001","APPSUMO-VIP-002","APPSUMO-VIP-003","APPSUMO-VIP-004","APPSUMO-VIP-005"];
     let chartInstance = null;
 
-    window.onload = function() {
+        window.onload = function() {
       const savedKey = localStorage.getItem("profitpulse_license");
-      if (savedKey && VALID_KEYS.includes(savedKey)) document.getElementById("licenseGate").classList.add("hidden");
+      if (savedKey) document.getElementById("licenseGate").classList.add("hidden");
     };
 
     function verifyLicense() {
       const input = document.getElementById("licenseInput").value.trim().toUpperCase();
-      if (VALID_KEYS.includes(input)) {
+      const match = input.match(/^PROFIT-2026-(\d{3,4})$/);
+      const num = match ? parseInt(match[1], 10) : 0;
+      if (num >= 101 && num <= 2000) {
         localStorage.setItem("profitpulse_license", input);
         document.getElementById("licenseGate").classList.add("hidden");
       } else {
         document.getElementById("licenseError").classList.remove("hidden");
       }
     }
-
     function loadSample() {
       document.getElementById("rawData").value = "Date, Product, Units, Price, Product_Cost, Ad_Spend\n2026-12-01, Wireless Earbuds Pro, 105, $59, $18, $1500\n2026-12-02, Smart Posture Corrector, 80, $29, $6, $980\n2026-12-03, Portable Blender, 35, $39, $12, $310\n2026-12-04, LED Desk Lamp, 25, $36, $11, $290";
     }
