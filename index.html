@@ -63,7 +63,7 @@
 
   /* Activation Box */
   .lock-box { text-align: center; padding: 28px 16px; }
-  .lock-box input { width: 100%; max-width: 300px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; text-align: center; text-transform: uppercase; margin: 12px 0; font-weight: 700; letter-spacing: 1px; }
+  .lock-box input { width: 100%; max-width: 340px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; text-align: center; text-transform: uppercase; margin: 12px 0; font-weight: 700; letter-spacing: 0.5px; }
 
   /* Results Section */
   #results { display: none; }
@@ -141,8 +141,8 @@
   <!-- Activation Gate -->
   <div id="activationCard" class="card lock-box no-print">
     <h3>Unlock Lifetime Enterprise Access</h3>
-    <p style="color:var(--muted); font-size:14px; margin-top:4px;">Enter your activation key (e.g., PROFIT-2026-XXX) to unlock unlimited reports, What-If Simulator & White-Label PDF export.</p>
-    <input type="text" id="licenseInput" placeholder="PROFIT-2026-XXX">
+    <p style="color:var(--muted); font-size:14px; margin-top:4px;">Enter your activation key to unlock unlimited reports, What-If Simulator & White-Label PDF export.</p>
+    <input type="text" id="licenseInput" placeholder="Paste your License Key here">
     <br>
     <button class="btn-primary" style="max-width:300px;" onclick="activateLicense()">Activate Now</button>
     <p id="licenseMsg" style="color:var(--danger); font-size:13px; margin-top:8px;"></p>
@@ -168,7 +168,8 @@
         </div>
       </div>
 
-      <textarea id="rawData" placeholder="Date, Product, Units, Price, Product_Cost, Ad_Spend&#10;2026-12-01, Wireless Earbuds Pro, 105, $59, $18, $1500"></textarea>
+      <textarea id="rawData" placeholder="Date, Product, Units, Price, Product_Cost, Ad_Spend
+2026-12-01, Wireless Earbuds Pro, 105, $59, $18, $1500"></textarea>
 
       <div class="extras-grid">
         <div class="input-group">
@@ -305,10 +306,14 @@
   }
 
   function isValidKey(code) {
-    const match = code.trim().toUpperCase().match(/^PROFIT-2026-(\d+)$/);
-    if (!match) return false;
-    const num = parseInt(match[1], 10);
-    return num >= 101 && num <= 2000;
+    const clean = code.trim().toUpperCase();
+    const itchMatch = clean.match(/^PROFIT-2026-(\d+)$/);
+    if (itchMatch) {
+      const num = parseInt(itchMatch[1], 10);
+      return num >= 101 && num <= 2000;
+    }
+    const gumroadMatch = clean.match(/^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/);
+    return Boolean(gumroadMatch);
   }
 
   function checkActivation() {
@@ -416,10 +421,8 @@
     prodList.sort((a, b) => b.rev - a.rev);
     lastParsedProducts = prodList;
 
-    // Store base metrics for simulator
     baseMetrics = { rev: totalRev, net: totalProfit, ads: totalAds, cogsAndShip: totalCogsAndShip, feePct };
 
-    // White-label banner update
     const wlBanner = document.getElementById('wlBanner');
     if (brandName) {
       wlBanner.style.display = 'flex';
@@ -432,7 +435,6 @@
     const margin = totalRev > 0 ? (totalProfit / totalRev) * 100 : 0;
     const roas = totalAds > 0 ? (totalRev / totalAds) : 0;
 
-    // Update KPIs
     const profitEl = document.getElementById('kpiProfit');
     profitEl.textContent = fmtMoney(totalProfit);
     profitEl.className = 'kpi-value ' + (totalProfit >= 0 ? 'val-green' : 'val-red');
@@ -441,10 +443,8 @@
     document.getElementById('kpiRevenue').textContent = fmtMoney(totalRev);
     document.getElementById('kpiRoas').textContent = totalAds > 0 ? roas.toFixed(2) + 'x' : 'N/A';
 
-    // Reset & update simulator
     resetSimulator();
 
-    // Render Chart
     const maxRev = Math.max(...prodList.map(p => p.rev), 1);
     const chartEl = document.getElementById('chartContainer');
     chartEl.innerHTML = prodList.map(p => {
@@ -459,7 +459,6 @@
         </div>`;
     }).join('');
 
-    // Smart Recommendations
     const byProfit = [...prodList].sort((a, b) => b.net - a.net);
     const winner = byProfit[0];
     const weakest = byProfit[byProfit.length - 1];
